@@ -266,6 +266,11 @@ final public class TemplateValueNameTest implements NameTesting2<TemplateValueNa
     }
 
     @Override
+    public Class<TemplateValueName> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
