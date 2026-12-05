@@ -29,9 +29,13 @@ import walkingkooka.text.cursor.TextCursorSavePoint;
 import walkingkooka.text.cursor.TextCursors;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Optional;
 
@@ -39,6 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 final public class TemplateValueNameTest implements NameTesting2<TemplateValueName, TemplateValueName>,
     ComparableTesting2<TemplateValueName>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<TemplateValueName, JsonNodeMarshallContext>, TemplateValueName, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<TemplateValueName>,
     JsonNodeMarshallerUnmarshallerTesting<TemplateValueName, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
     TreePrintableTesting {
@@ -249,6 +255,12 @@ final public class TemplateValueNameTest implements NameTesting2<TemplateValueNa
             this.createJsonNodeMarshallingValue(),
             JsonNode.string(NAME)
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<TemplateValueName, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final TemplateValueName templateValueName,
+                final JsonNodeMarshallContext context) -> context.marshall(templateValueName);
     }
 
     @Override
