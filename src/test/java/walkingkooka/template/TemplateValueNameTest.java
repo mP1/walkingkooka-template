@@ -35,6 +35,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Optional;
@@ -44,7 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 final public class TemplateValueNameTest implements NameTesting2<TemplateValueName, TemplateValueName>,
     ComparableTesting2<TemplateValueName>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<TemplateValueName, JsonNodeMarshallContext>, TemplateValueName, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<TemplateValueName>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<TemplateValueName, JsonNodeUnmarshallContext>, TemplateValueName, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<TemplateValueName, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting,
     TreePrintableTesting {
@@ -264,12 +265,8 @@ final public class TemplateValueNameTest implements NameTesting2<TemplateValueNa
     }
 
     @Override
-    public TemplateValueName unmarshall(final JsonNode jsonNode,
-                                        final JsonNodeUnmarshallContext context) {
-        return TemplateValueName.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<TemplateValueName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return TemplateValueName::unmarshall;
     }
 
     @Override
